@@ -79,7 +79,7 @@ tag_files = {
     p.relative_to(ROOT / "data").as_posix()[:-len(".json")]
     for p in (ROOT / "data").rglob("tags/function/*.json")
 }
-function_ref = re.compile(r"\\bfunction\\s+(#?)([a-z0-9_.-]+):([a-z0-9_./$()-]+)")
+function_ref = re.compile(r"\bfunction\s+(#?)([a-z0-9_.-]+):([a-z0-9_./$()-]+)")
 for path in sorted((ROOT / "data").rglob("*.mcfunction")):
     text = path.read_text(encoding="utf-8")
     for number, line in enumerate(text.splitlines(), 1):
@@ -91,7 +91,7 @@ for path in sorted((ROOT / "data").rglob("*.mcfunction")):
             fail(f"{path.relative_to(ROOT)}:{number}: use snake_case text component event keys")
         if "hover_event" in line and "contents" in line:
             fail(f"{path.relative_to(ROOT)}:{number}: show_text hover_event uses the text field")
-        if re.search(r'minecraft:item_name="\\{', line) or re.search(r'minecraft:lore=\\["\\{', line):
+        if re.search(r'minecraft:item_name="\{', line) or re.search(r'minecraft:lore=\["\{', line):
             fail(f"{path.relative_to(ROOT)}:{number}: item text components must use SNBT compounds")
         for match in function_ref.finditer(line):
             is_tag, namespace, name = match.groups()
@@ -160,9 +160,11 @@ for path in sorted(source_assets.rglob("*.json")):
             for key, value in textures.items():
                 if not isinstance(value, str) or value.startswith("#"):
                     continue
-                texture = resource_path(value, "textures", ".png")
-                if not texture.is_file():
-                    fail(f"{path.relative_to(ROOT)}: missing texture {value} (key {key})")
+                namespace = value.partition(":")[0] if ":" in value else "minecraft"
+                if namespace != "minecraft":
+                    texture = resource_path(value, "textures", ".png")
+                    if not texture.is_file():
+                        fail(f"{path.relative_to(ROOT)}: missing texture {value} (key {key})")
 
 if errors:
     print("Validation failed:")

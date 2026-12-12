@@ -33,7 +33,7 @@ Back up your world first. Replace the old datapack with this version, install th
 
 ## Development checks
 
-The repository includes a lightweight validation script and GitHub Actions workflow. They check JSON syntax, pack format metadata, static function references, resource model/texture references, and the 1.21.5+ SNBT text-component command syntax used by this pack.
+The repository includes automated static and runtime validation. GitHub Actions checks JSON syntax, function references, model and texture references, exact parity between the development assets and distributable resource pack, and both pack formats. It also downloads the latest stable release listed by Mojang, verifies the server JAR checksum, and starts the official dedicated server to confirm that the datapack loads. A weekly scheduled run detects when a newer stable Minecraft release requires another compatibility update.
 
 ## Important technical note
 

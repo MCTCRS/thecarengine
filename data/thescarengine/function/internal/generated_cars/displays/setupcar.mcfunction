@@ -6,7 +6,7 @@
 tag @e[tag=datapack.thescarengine.car.parts.summoned] add datapack.thescarengine.car.parts
 
 #add summoned car to stuff
-execute as @e[type=item_display,distance=..0.001] unless score @s datapack.temp.thecarengine.car.id matches -2147483648..2147483647 if predicate { "condition": "minecraft:inverted", "term": { "condition": "minecraft:entity_properties", "entity": "this", "predicate": { "vehicle": {} } } } run function thescarengine:internal/generated_cars/displays/addpartspawn
+execute as @e[type=item_display,distance=..0.001] unless score @s datapack.temp.thecarengine.car.id matches -2147483648..2147483647 if predicate { "type": "minecraft:inverted", "term": { "type": "minecraft:entity_properties", "entity": "this", "predicate": { "vehicle": {} } } } run function thescarengine:internal/generated_cars/displays/addpartspawn
 
 #settings
 execute as @n[tag=datapack.thescarengine.car.parts.driver_seat,x=0,type=item_display,tag=datapack.thescarengine.car.parts.summoned] run function thescarengine:internal/generated_cars/displays/set_defsettings with storage thescarengine:temp data.summon

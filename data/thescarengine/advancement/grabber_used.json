@@ -3,15 +3,6 @@
     "grabber_used": {
       "trigger": "minecraft:using_item",
       "conditions": {
-        "player": {
-          "slots": {
-            "weapon.mainhand": {
-              "predicates": {
-                "minecraft:custom_data": "{thescarengine:\"grabber\"}"
-              }
-            }
-          }
-        },
         "item": {
           "predicates": {
             "minecraft:custom_data": "{thescarengine:\"grabber\"}"

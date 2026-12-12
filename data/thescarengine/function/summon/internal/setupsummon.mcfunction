@@ -1,6 +1,6 @@
 #kill entity without id
 
-execute as @e[tag=datapack.thescarengine.car.parts] unless score @s datapack.temp.thecarengine.car.id matches -2147483648..2147483647 unless predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{vehicle:{}}} run function thescarengine:summon/internal/killnoid
+execute as @e[tag=datapack.thescarengine.car.parts] unless score @s datapack.temp.thecarengine.car.id matches -2147483648..2147483647 unless predicate {type:"minecraft:entity_properties",entity:"this",predicate:{vehicle:{}}} run function thescarengine:summon/internal/killnoid
 
 
 #do summon thing

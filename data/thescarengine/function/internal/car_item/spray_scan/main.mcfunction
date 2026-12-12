@@ -21,5 +21,5 @@ function thescarengine:internal/car_item/spray_scan/asinteract_macro with storag
 #execute as @e[tag=datapack.thescarengine.car.parts.dye_interaction] if data entity @s interaction run function thescarengine:internal/car_item/spray_scan/asinteraction
 
 #reduce dura
-item modify entity @s[gamemode=!creative] weapon.mainhand { "function": "minecraft:set_damage", "damage": -0.3, "add": true }
-execute if predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{slots:{weapon.mainhand:{predicates:{"minecraft:damage":{damage:5}}}}}} run function thescarengine:internal/car_item/spray_scan/itembroken
+item modify entity @s[gamemode=!creative] weapon.mainhand { "type": "minecraft:set_damage", "damage": -0.3, "add": true }
+execute if predicate {type:"minecraft:entity_properties",entity:"this",predicate:{slots:{weapon.mainhand:{predicates:{"minecraft:damage":{damage:5}}}}}} run function thescarengine:internal/car_item/spray_scan/itembroken

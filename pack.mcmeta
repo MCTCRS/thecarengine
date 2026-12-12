@@ -1,6 +1,7 @@
 {
-    "pack": {
-        "pack_format": 61,
-        "description": "§3The Car Engine §7| §b1.2.1 - 1.21.4"
-    }
+  "pack": {
+    "description": "The Car Engine | Minecraft Java 26.4 Data Pack",
+    "min_format": 129,
+    "max_format": 129
+  }
 }

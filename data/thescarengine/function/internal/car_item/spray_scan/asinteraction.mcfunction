@@ -2,18 +2,18 @@
 
 
 #check if there's vehicel
-execute unless predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{vehicle:{type:"minecraft:item_display"}}} run return run tellraw @a "\u00a74thescarengine > item > spay_can > fatal error > no vehicel"
+execute unless predicate {type:"minecraft:entity_properties",entity:"this",predicate:{vehicle:{"minecraft:entity_type":"minecraft:item_display"}}} run return run tellraw @a "\u00a74thescarengine > item > spay_can > fatal error > no vehicel"
 #check data
 execute on vehicle unless data entity @s item.components.minecraft:custom_data.dye_part run return run tellraw @a "\u00a74thescarengine > item > spay_can > fatal error > item.components.minecraft:custom_data.dye_part not found on vehicel"
 
 
 #get id
 execute on vehicle if entity @s[type=item_display] run scoreboard players operation .internal.item.spray_can.car_id datapack.temp.thecarengine.main = @s datapack.temp.thecarengine.car.id
-tellraw @a[tag=thescarengine.debugger] [{"text":"\u00a77colored car with id = "},{"score":{"name": ".internal.item.spray_can.car_id","objective" :"datapack.temp.thecarengine.main"}}]
+tellraw @a[tag=thescarengine.debugger] [{text:"§7colored car with id = "},{score:{name:".internal.item.spray_can.car_id",objective:"datapack.temp.thecarengine.main"}}]
 
 #get to dye part
 execute on vehicle if entity @s[type=item_display] run data modify storage thescarengine:temp data.internal.spray_item.target_dye_parts set from entity @s item.components.minecraft:custom_data.dye_part
-tellraw @a[tag=thescarengine.debugger] [{"text":"\u00a77target dye parts = "},{"nbt":"data.internal.spray_item.target_dye_parts","storage": "thescarengine:temp"}]
+tellraw @a[tag=thescarengine.debugger] [{text:"§7target dye parts = "},{nbt:"data.internal.spray_item.target_dye_parts",storage:"thescarengine:temp"}]
 
 #find driver node
 execute store result storage thescarengine:temp data.internal.spray_item.macro.id int 1 run scoreboard players get .internal.item.spray_can.car_id datapack.temp.thecarengine.main

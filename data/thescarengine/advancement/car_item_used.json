@@ -3,15 +3,6 @@
     "item_used": {
       "trigger": "minecraft:using_item",
       "conditions": {
-        "player": {
-          "slots": {
-            "weapon.mainhand": {
-              "predicates": {
-                "minecraft:custom_data": "{thescarengine:\"car_item\"}"
-              }
-            }
-          }
-        },
         "item": {
           "predicates": {
             "minecraft:custom_data": "{thescarengine:\"car_item\"}"

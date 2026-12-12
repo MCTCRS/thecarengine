@@ -71,14 +71,14 @@ execute if score @s datapack.temp.thecarengine.car.gear_timer matches 1.. run da
 
 
 #display action bar
-execute on passengers run title @s actionbar [{"nbt":"data.actionbar","storage":"thescarengine:temp","interpret":true},{"color":"green","storage":"thescarengine:temp","nbt":"data.actionbarGEAR"}]
+execute on passengers run title @s actionbar [{nbt:"data.actionbar",storage:"thescarengine:temp",interpret:true},{color:"green",storage:"thescarengine:temp",nbt:"data.actionbarGEAR"}]
 
 
 
 #reset load time
 execute unless score @s datapack.temp.thecarengine.car.speed matches 0 run scoreboard players operation @s datapack.temp.thecarengine.car.loaded = .rule.unload_vehicle_after_ticks datapack.temp.thecarengine.main
 execute unless score @s datapack.temp.thecarengine.car.yv matches 0 run scoreboard players operation @s datapack.temp.thecarengine.car.loaded = .rule.unload_vehicle_after_ticks datapack.temp.thecarengine.main
-execute if predicate {"condition": "minecraft:entity_properties","entity": "this","predicate": {"passenger": {"type": "minecraft:player"}}} run scoreboard players operation @s datapack.temp.thecarengine.car.loaded = .rule.unload_vehicle_after_ticks datapack.temp.thecarengine.main
+execute if predicate {"type": "minecraft:entity_properties","entity": "this","predicate": {"passenger": {"minecraft:entity_type": "minecraft:player"}}} run scoreboard players operation @s datapack.temp.thecarengine.car.loaded = .rule.unload_vehicle_after_ticks datapack.temp.thecarengine.main
 scoreboard players remove @s datapack.temp.thecarengine.car.loaded 1
 execute if score @s datapack.temp.thecarengine.car.loaded matches -1 run scoreboard players reset @s datapack.temp.thecarengine.car.loaded
 

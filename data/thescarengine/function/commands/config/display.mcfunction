@@ -1,4 +1,4 @@
-tellraw @s ["",{"text":"---------------[","color":"gray"},{"text":" T","color":"#01BABA"},{"text":"C","color":"#54DCDC"},{"text":"E ","color":"#A6FDFD"},{"text":"]---------------","color":"gray"},{"text":""}]
+tellraw @s ["",{text:"---------------[",color:"gray"},{text:" T",color:"#01BABA"},{text:"C",color:"#54DCDC"},{text:"E ",color:"#A6FDFD"},{text:"]---------------",color:"gray"},{text:""}]
 
 data modify storage thescarengine:temp data.config.in.booltype set value {id:"drop_car_item_to_inventory",display:"  dropCarItemToInventory    ",info:"If true, the Relocator will place the vehicle item into the player's inventory."}
 function thescarengine:commands/config/macro_bool_rules with storage thescarengine:temp data.config.in.booltype
@@ -30,4 +30,4 @@ function thescarengine:commands/config/macro_input_rules with storage thescareng
 data modify storage thescarengine:temp data.config.in.input set value {id:"kill_vehicle_under_y",display:"  killVehicleUnderY              ",info:"Removes vehicles that fall below this Y position."}
 function thescarengine:commands/config/macro_input_rules with storage thescarengine:temp data.config.in.input
 
-tellraw @s [{"text":""},{"text":"------------------------------------","color":"gray"}]
+tellraw @s [{text:""},{text:"------------------------------------",color:"gray"}]
